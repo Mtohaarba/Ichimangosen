@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benkyou — Ichiman Gosen</title>
+<!-- PWA -->
+<meta name="theme-color" content="#2F55B8">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Benkyou">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<header>
+  <div class="topband"></div>
+  <div class="hwrap">
+    <div class="brand">
+      <div class="brand-mark" id="brandmark">べ</div>
+      <div>
+        <div class="brand-name">ICHIMANGOSEN</div>
+        <div class="brand-sub">べんきょう ・ いちまんごせん — Tempat Belajar Bahasa Jepang</div>
+      </div>
+    </div>
+    <div class="hstats">
+      <div class="pill" id="pill-streak"></div>
+      <div class="pill" id="pill-xp"></div>
+    </div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+
+<main id="main"></main>
+
+<footer class="foot">
+  <span class="mn">けいぞくは ちからなり</span>
+  Keizoku wa chikara nari — "Konsistensi adalah kekuatan."  
+  V3.3
+  Created by-Ahot <a href="https://www.instagram.com/arba_thaa?srtk=amJyM215c2pzb292" target="_blank" rel="noopener noreferrer">
+  Kunjungi Instagram Saya
+</a> <br><br>
+<p>ada bug/masalah bisa chat ke : </p><a href="https://wa.me/6289653155810?text=Halo%2C%20kak%21%20Saya%20mau%20bertanya." target="_blank" rel="noopener">
+  Chat via WhatsApp
+</a>
+</footer>
+
+<div id="toasts"></div>
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+
+
+
+
+   
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+
+  
+
+  <!-- ===== PATCH: NAMA PERSISTEN + MOBILE UI ===== -->
+
+
+  
+  
+
+
+
+
+
+
+
+
+<!-- UI v4: background 3D Vanta/three.js DIHAPUS — download ~600KB + GPU jalan terus bikin berat.
+     Latar sekarang gradasi CSS + blob aurora statis (lihat script.js & style.css). -->
+
+<!-- PATCH 4.0: Kanji JLPT + Daftar Verba + header rapih -->
+
+<script src="script.js"></script>
+
+<!-- ===== AUTO-UPDATE: app cek sendiri kalau index.html berubah → banner muncul.
+     TANPA version.json — gak ada file yang perlu diedit pas update. ===== -->
+<script>
+(function(){
+try{
+  if(location.protocol==='file:')return;
+  fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+    var h=0,i,c;for(i=0;i<t.length;i++){c=t.charCodeAt(i);h=((h<<5)-h+c)|0;}
+    h='v'+h;
+    var lama=null;try{lama=localStorage.getItem('bk_build_hash')}catch(e){}
+    if(lama===null){try{localStorage.setItem('bk_build_hash',h)}catch(e){}return;}
+    if(lama===h)return;
+    if(document.getElementById('updbar'))return;
+    var b=document.createElement('div');b.id='updbar';
+    b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff;padding:14px 16px;text-align:center;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 -6px 20px rgba(0,0,0,.28)';
+    b.textContent='🔄 Ada pembaruan baru! Ketuk di sini untuk update';
+    b.onclick=function(){try{localStorage.setItem('bk_build_hash',h)}catch(e){}location.reload();};
+    document.body.appendChild(b);
+  }).catch(function(){});
+}catch(e){}
+})();
+</script>
+
+</body>
+</html>
